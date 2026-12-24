@@ -2238,18 +2238,19 @@ var SEBAR=(function(){
 })();
 function besarTajuk(n){return 1+Math.min(.2,Math.max(0,n-RANTING_MAKS)*.004)}
 function skalaDaun(p,n){var C=JENIS[p.jenis].can,j=SEBAR.jr[Math.min(SEBAR.jr.length,Math.max(1,n))-1]*Math.min(C.rx,C.ry)*1.0*besarTajuk(n);return Math.max(.4,Math.min(1,j/.62))}
-function pusatRanting(p,i,n){var C=JENIS[p.jenis].can,q=SEBAR.p[i],S=besarTajuk(n),r2=q[0]*q[0]+q[1]*q[1];
-  return {c:[q[0]*C.rx*.88*S,C.y+q[1]*C.ry*.88*S,(Math.sqrt(Math.max(.04,1-r2))*.62-.12)*C.rz*S],R:(.8+((i*7)%5)*.035)*S}}
+function pusatRanting(p,i,n){var C=JENIS[p.jenis].can,q=SEBAR.p[i],S=besarTajuk(n),L=.88+.13*halusk(5,RANTING_MAKS,n),r2=q[0]*q[0]+q[1]*q[1];
+  return {c:[q[0]*C.rx*L*S,C.y+q[1]*C.ry*L*S,(Math.sqrt(Math.max(.04,1-r2))*.62-.12)*C.rz*S],R:Math.max(.5,Math.min(1,SEBAR.jr[Math.min(SEBAR.jr.length,Math.max(1,n))-1]*Math.min(C.rx,C.ry)*.92))*(.84+((i*7)%5)*.035)*S}} // makin banyak pesan, gumpalannya mengecil supaya tetap terpisah
 function isiTajuk(p,n){ // gumpalan daun di tiap ujung ranting, ditambah inti yang menebal seiring jumlah pesan
-  var J=JENIS[p.jenis],C=J.can,S=besarTajuk(n),M=new Cetak(p.grp.tj,{k:.24,sel:.125}),c1=H(J.c1),c2=H(J.c2),i;
-  for(i=0;i<Math.min(n,RANTING_MAKS);i++){var t=pusatRanting(p,i,n);M.e(null,i%2?J.c2:J.c1,t.c,[t.R*1.02,t.R*.92,t.R*.9])}
-  var f=halusk(5,RANTING_MAKS,n);if(f>.05)M.e(null,J.c2,[0,C.y,-.25*S],[C.rx*.86*f*S,C.ry*.84*f*S,C.rz*.62*f*S]);
+  var J=JENIS[p.jenis],C=J.can,S=besarTajuk(n),rapat=halusk(5,RANTING_MAKS,n),M=new Cetak(p.grp.tj,{k:.2-.13*rapat,sel:.12-.03*rapat}),c1=H(J.c1),c2=H(J.c2),i,PG=[];
+  for(i=0;i<Math.min(n,RANTING_MAKS);i++){var t=pusatRanting(p,i,n);PG.push(t);M.e(null,i%2?J.c2:J.c1,t.c,[t.R*1.02,t.R*.92,t.R*.9])}
+  var f=halusk(3,13,n);if(f>.05)M.e(null,J.c2,[0,C.y,-.25*S],[C.rx*.86*f*S,C.ry*.84*f*S,C.rz*.56*f*S]);
   M.f=function(x,y,z,nx,ny){var u=halusk(-.7,.9,ny*.6+(y-C.y)/C.ry*.5);return {w:[c2[0]+(c1[0]*1.1-c2[0])*u,c2[1]+(c1[1]*1.1-c2[1])*u,c2[2]+(c1[2]*1.1-c2[2])*u],a:.62}}; // pucuk lebih terang, bagian bawah lebih teduh
-  var f0=M.f,Q=M.q;M.f=function(x,y,z,nx,ny,nz){var o=f0(x,y,z,nx,ny),d=M.medan(x+nx*.22,y+ny*.22,z+nz*.22),g=.82+.18*halusk(.08,.2,d);o.w=o.w.map(function(v){return v*g});return o};
+  var f0=M.f,Q=M.q;M.f=function(x,y,z,nx,ny,nz){var o=f0(x,y,z,nx,ny),d=M.medan(x+nx*.22,y+ny*.22,z+nz*.22),g=.82+.18*halusk(.08,.2,d),a=9,b=9,j,ke=0;for(j=0;j<PG.length;j++){var c=PG[j].c,h=Math.hypot(x-c[0],y-c[1],(z-c[2])*.8);if(h<a){b=a;a=h;ke=j}else if(h<b)b=h}
+    if(PG.length>1)g*=1-(.16+.3*rapat)*(1-halusk(.02,.2,b-a));g*=(1+.2*rapat*halusk(.1,.9,ny))*(1+rapat*[-.05,.12,.03][ke%3]);o.w=o.w.map(function(v){return v*g});return o};
   return M;
 }
 function letakDaun(p,i,n,M){ // daun menempel rata di permukaan tajuk, menghadap ke depan
-  M=M||isiTajuk(p,n);var C=JENIS[p.jenis].can,S=besarTajuk(n),k=i%SEBAR.p.length,q=SEBAR.p[k],geser=Math.floor(i/SEBAR.p.length)*.05,x=(q[0]+geser)*C.rx*1.0*S,y0=q[1]*C.ry*1.0*S,z,d,u,ada=false;
+  M=M||isiTajuk(p,n);var C=JENIS[p.jenis].can,S=besarTajuk(n),k=i%SEBAR.p.length,q=SEBAR.p[k],geser=Math.floor(i/SEBAR.p.length)*.05,L0=1+.1*halusk(5,RANTING_MAKS,n),x=(q[0]+geser)*C.rx*L0*S,y0=q[1]*C.ry*L0*S,z,d,u,ada=false;
   for(u=0;u<12&&!ada;u++){z=4.2;for(var l=0;l<40;l++){d=M.medan(x,C.y+y0,z);if(d<.02){ada=true;break}z-=Math.max(.02,d*.8);if(z<-1)break}if(!ada){x*=.94;y0*=.94}}
   var y=C.y+y0,e=.12,nx=M.medan(x+e,y,z)-M.medan(x-e,y,z),ny=M.medan(x,y+e,z)-M.medan(x,y-e,z),nz=M.medan(x,y,z+e)-M.medan(x,y,z-e),L=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;nx/=L;ny/=L;nz/=L;
   var ax=nx*.75,ay=ny*.75,az=nz+.35;L=Math.sqrt(ax*ax+ay*ay+az*az);ax/=L;ay/=L;az/=L;
@@ -2257,7 +2258,7 @@ function letakDaun(p,i,n,M){ // daun menempel rata di permukaan tajuk, menghadap
 }
 function bangunTajuk(p){ // tajuk dan letak semua daunnya disusun ulang setelah jumlah pesan berubah
   p.kotor=false;var g=p.grp,n=p.n;if(!n)return;
-  var M=isiTajuk(p,n).jadi(),sk=skalaDaun(p,n);
+  var M=isiTajuk(p,n).jadi(),sk=skalaDaun(p,n)*(1-.14*halusk(8,RANTING_MAKS,n));
   g.emb.forEach(function(e,i){var t=letakDaun(p,i,n,M);e.p=t.e;e.rx0=t.r[0];e.rz=t.r[2];e.r=t.r.slice();e.sk=e.kind==="daun"?sk:Math.max(.5,sk*.92);if(!e.mekar)e.s=[e.sk,e.sk,e.sk];if(e.q)e.q.r=Math.max(.24,.42*e.sk)});
   g.ranting.forEach(function(c){if(c.puf){lepas(c.puf);c.puf=null}});
 }
