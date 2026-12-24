@@ -445,6 +445,21 @@ a.kecil{display:inline-grid;place-items:center;text-decoration:none;color:var(--
 .jamBaris em b{font-family:var(--display);font-size:1.3rem;line-height:1.1}
 .jamBaris em small{font-size:.74rem;color:var(--tinta2);white-space:nowrap}
 /* ---------- Alat di taman: kebun bibit, aksesori ---------- */
+.navPohon{position:absolute;z-index:6;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--panel) 94%,transparent);border:2px solid var(--garis);border-radius:99px;padding:3px;box-shadow:0 3px 0 var(--garis);max-width:calc(100% - 24px)}
+.navPohon[hidden]{display:none}
+.navPohon button{border:0;background:transparent;color:var(--tinta);font:inherit;font-weight:700;cursor:pointer;border-radius:99px;min-height:38px}
+.navPohon #navKiri,.navPohon #navKanan{width:38px;display:grid;place-items:center;padding:0}
+.navPohon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.navPohon button:disabled{opacity:.3;cursor:default}
+.navPohon button:not(:disabled):hover{background:var(--kertas)}
+#navNama{padding:0 12px;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(240px,calc(100vw - 150px))}
+#navNama small{font-weight:600;color:var(--tinta2);margin-left:4px}
+.navDaftar{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);min-width:230px;max-width:calc(100vw - 24px);max-height:240px;overflow:auto;background:var(--panel);border:2px solid var(--garis);border-radius:16px;padding:6px;box-shadow:0 4px 0 var(--garis);display:grid;gap:2px}
+.navDaftar[hidden]{display:none}
+.navDaftar button{display:flex;justify-content:space-between;gap:10px;text-align:left;padding:7px 12px;border-radius:10px;min-height:40px;font-size:.88rem}
+.navDaftar button[aria-current="true"]{background:color-mix(in srgb,var(--tajuk1) 16%,var(--kertas))}
+.navDaftar small{color:var(--tinta2);font-weight:600;white-space:nowrap}
+.panggung.modeKebun .navPohon{display:none}
 .alatTaman{position:absolute;z-index:5;top:34px;left:10px;display:flex;flex-wrap:wrap;gap:6px;max-width:calc(100% - 104px)}
 .alatTaman button{border:0;border-radius:99px;background:rgba(255,255,255,.86);color:#213b2c;font-weight:700;font-size:.82rem;padding:7px 13px;min-height:38px;box-shadow:0 3px 0 rgba(33,59,44,.18);cursor:pointer;transition:transform calc(.28s*var(--t)) cubic-bezier(.34,1.8,.5,1)}
 .alatTaman button:active{transform:scale(.92)}
@@ -679,6 +694,12 @@ a.kecil{display:inline-grid;place-items:center;text-decoration:none;color:var(--
   <canvas id="kanvas" tabindex="0" aria-label="Taman tiga dimensi. Geser ke samping atau tekan panah kiri dan kanan untuk menyusuri pohon. Semua pesan juga tersedia sebagai daftar di bawah."></canvas>
   <div class="cuaca" id="cuaca" aria-hidden="true"></div>
   <div class="pembuka" id="pembuka"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#h-tunas"/></svg><span>Menyiapkan taman…</span></div>
+  <div class="navPohon" id="navPohon" hidden>
+    <button type="button" id="navKiri" aria-label="Pohon sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" id="navNama" aria-haspopup="true" aria-expanded="false"><span id="navTeks">Pohon</span></button>
+    <button type="button" id="navKanan" aria-label="Pohon berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="navDaftar" id="navDaftar" hidden role="menu" aria-label="Pilih pohon"></div>
+  </div>
   <div class="alatTaman" id="alatTaman">
     <button type="button" id="btnKebun" aria-pressed="false">Kebun bibit</button>
     <button type="button" id="btnAks">Aksesori</button>
@@ -1542,6 +1563,7 @@ function bangunDunia(){
     if(h.w){var w=h.w;w.mode="diam";w.sampai=1+i*.9;w.yaw=h.ry;w.ph=0;w.hop=0;w.roll=0;w.tx=h.p[0];w.tz=h.p[2];w.bicara=0;h.n.w=w;pejalan.push(h.n);
       var ps=posSimpan[i];if(ps&&isFinite(ps[0])&&isFinite(ps[1])){h.n.p=[ps[0],0,ps[1]];wilayahHewan(h.n,ps[0],ps[1])}}
     klik.push({n:h.n,r:h.r,off:h.off,h:h,fn:function(){
+      catat("sapa");
       if(!(h.n===burung&&(terbangOn||sibuk)))bunyi(h.suara);
       if(h.n===burung&&!tenang){ // diketuk: terbang tinggi berkeliling, lalu pulang ke kotak surat
         if(terbangOn||sibuk)return;
@@ -1704,6 +1726,7 @@ function aturLetak(gerak){ // pohon berjajar menurut abjad; pohon lama bergeser 
     if(gerak&&!tenang&&Math.abs(a-x)>.01&&!p.sembunyi)tw(1400,function(k){p.grp.p[0]=a+(x-a)*k});else p.grp.p[0]=x;
   });
   if(gl)luaskan(slotX(ditanam.length-1)+9);
+  if(typeof susunTamu==="function"&&siap)susunTamu();
 }
 function tanam(p,sembunyi,gerak){
   p.tanam=true;p.sembunyi=!!sembunyi;p.n=0;ditanam.push(p);p.x3=0;
@@ -1730,11 +1753,37 @@ function segarkan(p){ // menyesuaikan pohon dengan jumlah pesannya
   var r=1.1+2*f;g.bay.s=[r,1,r*.8];
   PESAN.forEach(function(m){if(m.p===p.id&&m.em)pasangLambang(p,m)});
 }
+var RANTING_MAKS=16; // lebih dari ini, pesan baru menempel sebagai daun di ranting yang sudah ada, supaya pohon tidak menumpuk
+function rataRanting(cb){ // gerombol daun ikut membesar; semua lambang pesan di ranting itu ditata ulang di permukaannya
+  var g=1+Math.min(.32,(cb.emb.length-1)*.08),R=cb.R;cb.gs=g;
+  cb.puf.s=[R*g,R*.9*g,R*.9*g];
+  cb.emb.forEach(function(q){q.e.p=[cb.cc[0]+q.o[0]*R*g,cb.cc[1]+q.o[1]*R*g,cb.cc[2]+q.o[2]*R*g]});
+}
+function buatDaunTambah(m,baru,p,i){
+  var j=i%RANTING_MAKS,k=Math.floor(i/RANTING_MAKS),cb=p.grp.cab[j],t=titikCabang(p,j);
+  var n=[t.e[0]-t.c[0],t.e[1]-t.c[1],t.e[2]-t.c[2]],l=Math.hypot(n[0],n[1],n[2])||1;n=[n[0]/l,n[1]/l,n[2]/l];
+  var u=[n[2],0,-n[0]],lu=Math.hypot(u[0],u[2])||1;u=[u[0]/lu,0,u[2]/lu];var v=[n[1]*u[2],n[2]*u[0]-n[0]*u[2],-n[1]*u[0]];
+  var th=.62+(k%3)*.16,ph=k*2.39996+j*.9,c=Math.cos(th),s=Math.sin(th);
+  var d=[0,1,2].map(function(a){return n[a]*c+(u[a]*Math.cos(ph)+v[a]*Math.sin(ph))*s});
+  var o=[d[0]*.97,d[1]*.9,d[2]*.9];
+  var e=N(null,null,[0,0,0],null,[-Math.asin(Math.max(-1,Math.min(1,d[1]))),Math.atan2(d[0],d[2]),t.r[2]]);add(cb,e);
+  e.rz=e.r[2];e.rx0=e.r[0];e.fase=i*1.9+p.seed;e.kind="";
+  cb.emb.push({e:e,o:o});rataRanting(cb);
+  m.em=e;daunL.push(e);p.n=i+1;
+  pasangLambang(p,m);segarkan(p);
+  klik.push({n:e,r:.42,off:0,fn:function(){bukaDaun(e,m)}});
+  if(baru&&!tenang){var S=cb.puf.s.slice();e.s=[.001,.001,.001];
+    tw(700,function(k2){var b=1+Math.sin(k2*Math.PI)*.12;cb.puf.s=[S[0]*b,S[1]*b,S[2]*b]},lin).then(function(){cb.puf.s=S;
+      return tw(600,function(k2){var s2=Math.max(.001,k2<.7?k2/.7*1.3:1.3-(k2-.7)/.3*.3);e.s=[s2,s2,s2]},lin)})}
+  return e;
+}
 function buatDaun(m,baru){ // satu pesan = satu ranting dengan segerombol daun di ujungnya
+  var p0=mk(m.p);if(p0.n>=RANTING_MAKS&&p0.grp.cab.length>=RANTING_MAKS)return buatDaunTambah(m,baru,p0,p0.n);
   var p=mk(m.p),i=p.n,t=titikCabang(p,i),J=JENIS[p.jenis],cb=N();
   cb.tangkai=cabangPolos(cb,H(J.bt),t.a,t.c,.075);
   cb.puf=B(cb,G.bola,H(i%2?J.c2:J.c1),t.c.slice(),[t.R,t.R*.9,t.R*.9]);cb.puf.c0=t.c;cb.fase=i*1.3+p.seed;
   var e=N(null,null,t.e,null,t.r.slice());add(cb,e);e.rz=t.r[2];e.rx0=t.r[0];e.fase=i*1.9+p.seed;e.kind="";
+  cb.cc=t.c;cb.R=t.R;cb.emb=[{e:e,o:[(t.e[0]-t.c[0])/t.R,(t.e[1]-t.c[1])/t.R,(t.e[2]-t.c[2])/t.R]}];
   m.em=e;add(p.grp,cb);p.grp.cab.push(cb);daunL.push(e);p.n=i+1;
   pasangLambang(p,m);segarkan(p);
   klik.push({n:e,r:.42,off:0,fn:function(){bukaDaun(e,m)}});
@@ -1758,7 +1807,7 @@ function tw(ms,fn,ease){return new Promise(function(res){
   tweens.push({t0:null,d:Math.max(1,ms*tempo),fn:fn,res:res,e:ease||io});minta();
 })}
 var cam={cx:-2.6,y:3.9,z:15.5,ty:3.0,tz:0},camT=-2.6;
-function batas(x){if(kebunOn)return Math.max(KB.x-1.4,Math.min(KB.x+1.4,x));var mx=ditanam.length?ditanam[ditanam.length-1].x3+1:0;return Math.max(-12,Math.min(mx,x))}
+function batas(x){if(kebunOn)return Math.max(KB.x-1.4,Math.min(KB.x+1.4,x));var mx=0;ditanam.forEach(function(p){if(!p.sembunyi)mx=Math.max(mx,p.x3+2.5)});return Math.max(-12,Math.min(mx,x))}
 function geserKamera(x,ms){var a=camT,b=batas(x);return tw(ms,function(k){camT=a+(b-a)*k})}
 var terbangOn=false;
 function terbangKe(to,ms){
@@ -1932,6 +1981,7 @@ function hidup(t,dt){
   bungaL.forEach(function(b){b.r[2]=Math.sin(t*1.2+b.fase)*.12});
   if(suaraOn&&t>tKicau){bunyi(waktu==="malam"?"hantu":"kicau");tKicau=t+(waktu==="malam"?9:3)+Math.random()*7}
   pejalan.forEach(function(n){langkah(n,dt,t)});
+  if(t-(hidup.nav||0)>.25){hidup.nav=t;navSegar()}
   var b=1+Math.sin(t*1.7)*.012;atsir.s=[1.2,1.2*b,1.2];atsir.r[2]=Math.sin(t*.8)*.012;atsir.p[1]=atsir.loncat||0;
   atsir.lambai.r[2]=-.45+Math.sin(t*2.6)*.26+Math.sin(t*5.2)*.04;
   b=1+Math.sin(t*1.4+1)*.012;dedi.s=[1.1,1.1*b,1.1];dedi.r[0]=Math.sin(t*.5)*.02;dedi.p[1]=(dediJaga?0:.24)+(dedi.loncat||0);
@@ -2189,11 +2239,21 @@ var SPESIES={
  "Rusa":{nm:"Timor, rusa timor",bunyi:"kelinci",buat:function(){return hewan4({w:"#a86f3d",w2:"#f1dcc0",tanduk:"rusa",telinga:"runcing",moncong:1,ekor:"bola",we:"#ffffff",s:.95,kaki:.46,kakiT:.7,leher:.16})},top:1.75,ucap:["Terima kasih sudah mengusulkan aku.","Tandukku tumbuh lagi setiap tahun.","Aku suka padang rumput yang luas.","Melompat tinggi, seperti cita-citamu."],angkat:"Hati-hati dengan tandukku!",taruh:"Rumputnya segar di sini.",j:{s:.85}},
  "Sapi":{nm:"Belang, sapi perah",bunyi:"gajah",buat:function(){return hewan4({w:"#f4f1ea",bercak:"#2b2b2b",tanduk:"sapi",telinga:"bulat",moncong:1.2,wm:"#e8b4a8",ekor:"tipis",kuku:"#3a3330",s:1.2,kaki:.34})},top:1.55,ucap:["Mooo! Terima kasih sudah mengusulkan aku.","Susu segar, siapa mau?","Aku santai, mengunyah sambil berpikir.","Mooo! Jangan lupa minum susu."],angkat:"Mooo! Kok aku melayang?",taruh:"Mooo, rumput baru.",j:{s:1.05}}
 };
-var TEMPAT_TAMU=[[1.6,1.9],[8.2,2.0],[14.8,1.9],[-3.4,6.1],[3.2,6.3],[10.2,6.4],[17.2,6.2],[21.6,2.1],[-1.2,3.7],[5.2,4.0],[11.8,4.1],[19.0,4.2],[24.6,5.8],[-6.4,6.6],[6.8,6.9],[13.8,7.0]],TAMU={},tamuN=0,TAMU_USUL=8;
+var TEMPAT_TAMU=[[1.6,1.9],[8.2,2.0],[14.8,1.9],[-3.4,6.1],[3.2,6.3],[10.2,6.4],[17.2,6.2],[21.6,2.1],[-1.2,3.7],[5.2,4.0],[11.8,4.1],[19.0,4.2],[24.6,5.8],[-6.4,6.6],[6.8,6.9],[13.8,7.0]],TAMU={},tamuN=0,TAMU_USUL=5;
+function slotTamu(k){ // sela antarpohon, berselang baris depan dan belakang; makin banyak pohon, makin lega
+  var nT=Math.max(4,ditanam.filter(function(p){return !p.sembunyi}).length),lap=Math.floor(k/nT),g=k%nT,baris=(g+lap)%2;
+  return [slotX(g)+3.7+(lap?(lap%2?-1.5:1.5):0),baris?6.1:2.4];
+}
+function rumahTamu(h,x,z){var n=h.n,w=n.w;n.p[0]=x;n.p[2]=z;w.x0=x-1.6;w.x1=x+1.6;w.z0=Math.max(.9,z-1.1);w.z1=Math.min(7,z+1.1);w.tx=x;w.tz=z}
+function susunTamu(){ // hewan yang belum pernah dipindahkan pengunjung ditata ulang mengikuti jumlah pohon
+  var sp={};try{sp=JSON.parse(bacaAtur("hewan"))||{}}catch(e){}
+  Object.keys(TAMU).map(function(k){return TAMU[k]}).sort(function(a,b){return a.urut-b.urut}).forEach(function(h,i){
+    if(sp[h.idx]||h.n.diangkat)return;var q=slotTamu(i);if(Math.abs(h.n.p[0]-q[0])>.3||Math.abs(h.n.p[2]-q[1])>1.6)rumahTamu(h,q[0],q[1])});
+}
 function tambahTamu(nama,diam,beli){
   var sp=SPESIES[nama];if(!sp||TAMU[nama]||tamuN>=TEMPAT_TAMU.length||!siap)return null;
-  var n=sp.buat(),tp=TEMPAT_TAMU[tamuN++],x=tp[0],z=tp[1],J=sp.jalan||{v:.5,f:7,amp:.04,goy:.05},idx="t:"+nama;
-  var h={n:n,p:[x,0,z],ry:Math.random()*2-1,r:sp.r||(.55+(sp.j.s||1)*.25),off:sp.top*.5,top:sp.top,nama:sp.nm,ucap:beli?["Terima kasih sudah membawaku ke taman ini!"].concat(sp.ucap.slice(1)):sp.ucap,angkat:sp.angkat,taruh:sp.taruh,suara:sp.bunyi,idx:idx,beli:!!beli};
+  var urut=tamuN++,n=sp.buat(),tp=slotTamu(Object.keys(TAMU).length),x=tp[0],z=tp[1],J=sp.jalan||{v:.5,f:7,amp:.04,goy:.05},idx="t:"+nama;
+  var h={n:n,p:[x,0,z],ry:Math.random()*2-1,r:sp.r||(.55+(sp.j.s||1)*.25),off:sp.top*.5,top:sp.top,nama:sp.nm,ucap:beli?["Terima kasih sudah membawaku ke taman ini!"].concat(sp.ucap.slice(1)):sp.ucap,angkat:sp.angkat,taruh:sp.taruh,suara:sp.bunyi,idx:idx,beli:!!beli,urut:urut};
   var ps=null;try{ps=(JSON.parse(bacaAtur("hewan"))||{})[idx]}catch(e){}
   if(ps&&isFinite(ps[0])&&isFinite(ps[1])){x=ps[0];z=ps[1]}
   n.p=[x,0,z];n.r=[0,h.ry,0];n.fase=tamuN*1.7;add(adegan,n);
@@ -2479,6 +2539,33 @@ function kebunHud(){
   tb(kebunYakin===i?"Ya, cabut":"Cabut",function(){kebunAksi("cabut",i)});
 }
 
+/* ---------- Lompat antarpohon (memudahkan di HP saat pohon sudah banyak) ---------- */
+var navKini=-1,navKunci="";
+function pohonTampak(){return urut(ditanam).filter(function(p){return !p.sembunyi&&p.grp})}
+function navTerdekat(){var a=pohonTampak(),b=-1,d=1e9;a.forEach(function(p,i){var e=Math.abs(p.x3-cam.cx);if(e<d){d=e;b=i}});return {a:a,i:b,dekat:d<3.7}}
+function navSegar(){
+  var r=navTerdekat(),a=r.a,el=$("navPohon");
+  if(a.length<2){el.hidden=true;return}el.hidden=false;
+  $("navKiri").disabled=cam.cx<a[0].x3-3.7;$("navKanan").disabled=r.i>=a.length-1&&cam.cx>=a[a.length-1].x3-.5;
+  var kunci=r.i+"|"+r.dekat+"|"+a.map(function(p){return p.n}).join(",")+"|"+(cam.cx<a[0].x3-3.7);if(kunci===navKunci)return;navKunci=kunci;navKini=r.i;
+  var t=$("navTeks"),p=a[r.i];t.textContent="";
+  if(cam.cx<a[0].x3-3.7){t.textContent="Rumah dan kebun"}
+  else{t.textContent=p.pendek;var s=document.createElement("small");s.textContent=p.n+" pesan";t.appendChild(s)}
+  $("navNama").setAttribute("aria-label",(cam.cx<a[0].x3-3.7?"Dekat rumah":"Pohon "+p.pendek+", "+p.n+" pesan")+". Buka daftar pohon");
+}
+function navKe(p){$("navDaftar").hidden=true;$("navNama").setAttribute("aria-expanded","false");camT=batas(p.x3);bunyi("daun");minta()}
+$("navKiri").addEventListener("click",function(){var r=navTerdekat(),a=r.a;if(!a.length)return;
+  var j=a.length-1;while(j>=0&&a[j].x3>=cam.cx-.5)j--;if(j<0){camT=batas(-2.6);minta();return}navKe(a[j])});
+$("navKanan").addEventListener("click",function(){var a=navTerdekat().a;for(var j=0;j<a.length;j++)if(a[j].x3>cam.cx+.5){navKe(a[j]);return}});
+$("navNama").addEventListener("click",function(){
+  var d=$("navDaftar"),buka=d.hidden;d.hidden=!buka;this.setAttribute("aria-expanded",String(buka));if(!buka)return;
+  d.innerHTML="";var r=navTerdekat();
+  var rb=document.createElement("button");rb.type="button";rb.setAttribute("role","menuitem");rb.textContent="Rumah, kebun, dan warung";rb.addEventListener("click",function(){d.hidden=true;camT=batas(-2.6);minta()});d.appendChild(rb);
+  r.a.forEach(function(p,i){var b=document.createElement("button"),s=document.createElement("small");b.type="button";b.setAttribute("role","menuitem");b.textContent=p.pendek;s.textContent=p.n+" pesan";b.appendChild(s);
+    if(i===r.i&&r.dekat)b.setAttribute("aria-current","true");b.addEventListener("click",function(){navKe(p)});d.appendChild(b)});
+});
+document.addEventListener("click",function(e){var d=$("navDaftar");if(!d.hidden&&!$("navPohon").contains(e.target)){d.hidden=true;$("navNama").setAttribute("aria-expanded","false")}});
+
 /* ---------- Sekali-sekali Pak Dedi yang menjaga warung ---------- */
 var UCAP_DEDI_JAGA=["Mas Al sedang mengajar, jadi saya yang jaga warung dulu.","Silakan pilih. Harganya sama, tidak saya naikkan.","Pupuknya jangan lupa. Menanam itu seperti belajar, perlu dirawat.","Koinnya dari game, ya? Bagus, sambil belajar."];
 function aturJaga(paksa){
@@ -2501,7 +2588,7 @@ var HARGA_AKS={emas:30,baret:15,peci:15,rajut:15,koki:20,matahari:25},AKS_GRATIS
 var MISI_POOL={
  game:[["menang:semak","Menangkan Petak Umpet",1],["menang:seberang","Tuntaskan game Rakit",1],["menang:baris","Tuntaskan game Barisan",1],["menang:braille","Selesaikan satu level Braille",1],["menang:rapi","Tuntaskan game Tanam Rapi",1]],
  kebun:[["siram","Siram tanaman 3 kali",3],["tanam","Tanam 1 bibit",1],["pupuk","Beri pupuk 1 kali",1]],
- taman:[["sapa","Sapa 5 penghuni taman",5],["geser","Pindahkan 1 hewan",1],["aks","Pasang 1 aksesori",1]]};
+ taman:[["sapa","Sapa 5 penghuni taman (ketuk hewan atau tokohnya)",5],["geser","Pindahkan 1 hewan",1],["aks","Pasang 1 aksesori",1]]};
 var DOMPET={koin:15,pupuk:2,kaleng:false,hewan:[],aks:[],hari:"",misi:[],prog:{},menang:{},bonusMisi:false};
 (function(){try{var s=JSON.parse(bacaAtur("dompet"));if(s&&typeof s==="object")for(var k in DOMPET)if(k in s)DOMPET[k]=s[k]}catch(e){}
   DOMPET.koin=Math.max(0,DOMPET.koin|0);DOMPET.pupuk=Math.max(0,DOMPET.pupuk|0);
@@ -3293,7 +3380,7 @@ function terima(h,animasi){ // pesan baru dari Sheet; yang sudah ada dilewati
     if(siap){
       if(!p.tanam)tanam(p,false,animasi);
       var e=buatDaun(m,animasi&&!tenang);
-      if(animasi&&!tenang){var t=titikCabang(p,p.n-1);kilauDi(p.x3+t.e[0],t.e[1],-1+t.e[2])}
+      if(animasi&&!tenang&&e)kilauDi(p.x3+e.p[0],e.p[1],-1+e.p[2]);
     }else{if(!p.tanam){p.tanam=true;ditanam.push(p)}p.n=(p.n||0)+1}
   });
   if(h.hewan)terimaTamu(h.hewan,!animasi);
@@ -3568,7 +3655,7 @@ function aturCuaca(v){cuacaMode=v;tekan("[data-cuaca]","data-cuaca",v);simpanAtu
 function tutupPembuka(){var p=$("pembuka");if(p)p.classList.add("usai")}
 
 /* ================= Mulai ================= */
-if(panggung.clientWidth<panggung.clientHeight*1.1){cam.z=13.5;SUDUT.depan.z=13.5;SUDUT.atas.z=13;cam.cx=camT=-3.1}
+if(panggung.clientWidth<panggung.clientHeight*1.1){cam.z=14.6;cam.ty=3.6;SUDUT.depan.z=14.6;SUDUT.depan.ty=3.6;SUDUT.atas.z=13;cam.cx=camT=-3.1} // HP: sedikit mundur supaya tajuk pohon terlihat utuh
 var jam=new Date().getHours(),awal=jam>=5&&jam<10?"pagi":jam>=10&&jam<15?"siang":jam>=15&&jam<18?"sore":"malam";
 var siap=false;
 if(gl){
