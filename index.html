@@ -544,33 +544,34 @@ a.kecil{display:inline-grid;place-items:center;text-decoration:none;color:var(--
 .jamBaris em b{font-family:var(--display);font-size:1.3rem;line-height:1.1}
 .jamBaris em small{font-size:.74rem;color:var(--tinta2);white-space:nowrap}
 /* ---------- Alat di taman: kebun bibit, aksesori ---------- */
-.navPohon{position:absolute;z-index:6;left:14px;right:14px;bottom:28px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;pointer-events:none}
+.navPohon{position:relative;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(460px,calc(100% - 32px));margin:6px auto 40px}
 .navPohon[hidden]{display:none}
-.navPohon>*{pointer-events:auto}
 .btnMardi{position:absolute;z-index:7;left:50%;top:108px;transform:translateX(-50%);background:#a8434f;color:#fff;border:2px solid #fff;border-radius:99px;min-height:46px;padding:8px 20px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #6f2630;max-width:calc(100% - 24px);white-space:nowrap}
 .btnMardi[hidden],.modeKebun .btnMardi{display:none}
 .btnMardi:active{transform:translate(-50%,3px);box-shadow:0 1px 0 #6f2630}
 @media (max-width:620px){.btnMardi{top:108px;font-size:.9rem;padding:6px 16px}}
 .navPohon button{border:0;color:var(--tinta);font:inherit;font-weight:700;cursor:pointer}
-.navPanah,#navNama{background:var(--panel);box-shadow:0 3px 0 rgba(33,59,44,.22);transition:transform calc(.28s*var(--t)) cubic-bezier(.34,1.8,.5,1),opacity .25s}
-.navPanah{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;padding:0}
-.navPanah svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.navPanah:active,#navNama:active{transform:scale(.93)}
-#navKiri:hover{transform:translateX(-3px)}#navKanan:hover{transform:translateX(3px)}
-.navPanah:disabled{opacity:0;pointer-events:none}
-#navNama{border-radius:20px;padding:8px 18px 10px;min-height:52px;min-width:150px;max-width:min(360px,calc(100% - 150px));display:grid;gap:7px;justify-items:center;line-height:1.2;font-size:.95rem}
-#navTeks{display:grid;justify-items:center;max-width:100%}
+.navPanah{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;padding:0;background:var(--panel);box-shadow:inset 0 0 0 2px var(--garis);transition:transform calc(.28s*var(--t)) cubic-bezier(.34,1.8,.5,1),opacity .25s}
+.navPohon svg{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.navPanah svg{width:24px;height:24px}
+.navPanah:active,#navNama:active{transform:scale(.94)}
+#navKiri:not(:disabled):hover{transform:translateX(-3px)}#navKanan:not(:disabled):hover{transform:translateX(3px)}
+.navPanah:disabled{opacity:.35;cursor:default}
+#navNama{flex:1;min-width:0;min-height:48px;background:transparent;border-radius:14px;padding:3px 8px;display:grid;gap:6px;justify-items:center;line-height:1.2;font-size:.98rem}
+.navBaris{display:flex;align-items:center;gap:6px;max-width:100%}
+.navBaris{position:relative}.navBaris svg{position:absolute;right:-2px;bottom:0;width:15px;height:15px;opacity:.7}
+#navTeks{display:grid;justify-items:center;min-width:0}
 #navNama b{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#navNama small{font-weight:600;font-size:.8rem;color:var(--tinta2)}
-.navJejak{display:block;position:relative;width:100%;height:5px;border-radius:9px;background:var(--garis);overflow:hidden}
+#navNama small{font-weight:600;font-size:.8rem;color:var(--tinta2);white-space:nowrap;padding:0 18px}
+.navJejak{display:block;position:relative;width:min(220px,100%);height:4px;border-radius:9px;background:var(--garis);overflow:hidden}
 .navJejak i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--tajuk1);transition:left calc(.35s*var(--t)) ease-out}
 .navDaftar{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);min-width:230px;max-width:calc(100vw - 24px);max-height:240px;overflow:auto;background:var(--panel);border:2px solid var(--garis);border-radius:16px;padding:6px;box-shadow:0 4px 0 var(--garis);display:grid;gap:2px}
 .navDaftar[hidden]{display:none}
-@media (max-width:620px){.navPohon{left:10px;right:10px;bottom:12px;gap:8px}.navPanah{width:52px;height:52px}#navNama{padding:7px 12px 9px;font-size:.88rem;max-width:calc(100% - 124px);min-width:130px}.navDaftar button{min-height:42px}}
+@media (max-width:620px){.navPohon{gap:2px;width:calc(100% - 24px)}.navPanah{width:46px;height:46px}#navNama{padding:3px 4px;font-size:.95rem}.navDaftar button{min-height:42px}}
 .navDaftar button{background:transparent;display:flex;justify-content:space-between;gap:10px;text-align:left;padding:7px 12px;border-radius:10px;min-height:40px;font-size:.88rem}
 .navDaftar button[aria-current="true"]{background:color-mix(in srgb,var(--tajuk1) 16%,var(--kertas))}
 .navDaftar small{color:var(--tinta2);font-weight:600;white-space:nowrap}
-.panggung.modeKebun .navPohon{display:none}
+.panggung.modeKebun~.navPohon{display:none}
 .alatTaman{position:absolute;z-index:5;top:34px;left:10px;display:flex;gap:6px}
 .alatTaman button[aria-pressed="true"]{background:#4f9d5b;color:#fff}
 .panggung.modeKebun{height:min(680px,calc(100svh - 16px))}
@@ -749,7 +750,7 @@ a.kecil{display:inline-grid;place-items:center;text-decoration:none;color:var(--
 @media print{
   :root,:root[data-waktu]{--kertas:#fff;--panel:#fff;--tinta:#111;--tinta2:#333;--garis:#bbb;--tajuk1:#2f7a3f;--tajuk2:#1f5a2c;--aksen:#b3300f}
   body{background:#fff!important;font-size:11pt}
-  .panggung,.kendali,.cara,.aksi,.intip,.lewati,.roti,dialog,.kakiAksi,#album,.tumbuh,.gundul,.bibit,.lihat,#capContoh, .profilAksi,.tautMateri,.pembuka,.jam,.alatTaman,.kebunHud{display:none!important}
+  .panggung,.navPohon,.kendali,.cara,.aksi,.intip,.lewati,.roti,dialog,.kakiAksi,#album,.tumbuh,.gundul,.bibit,.lihat,#capContoh, .profilAksi,.tautMateri,.pembuka,.jam,.alatTaman,.kebunHud{display:none!important}
   *{animation:none!important;box-shadow:none!important;transition:none!important}
   .kisi.lipat .sisa{display:grid}
   .kisi{grid-template-columns:1fr 1fr;gap:8px}
@@ -802,12 +803,6 @@ a.kecil{display:inline-grid;place-items:center;text-decoration:none;color:var(--
   <div class="cuaca" id="cuaca" aria-hidden="true"></div>
   <div class="pembuka" id="pembuka"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#h-tunas"/></svg><span>Menyiapkan taman…</span></div>
   <button type="button" class="btnMardi" id="btnMardi" hidden><span id="mardiTeks" aria-live="polite">Tangkap Mardi!</span></button>
-  <div class="navPohon" id="navPohon" hidden>
-    <button type="button" class="navPanah" id="navKiri" aria-label="Geser ke pohon di kiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11.500 6 5.500 12l6 6"/></svg></button>
-    <button type="button" id="navNama" aria-haspopup="true" aria-expanded="false"><span id="navTeks">Pohon</span><span class="navJejak" aria-hidden="true"><i id="navTitik"></i></span></button>
-    <button type="button" class="navPanah" id="navKanan" aria-label="Geser ke pohon di kanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6l6 6-6 6"/></svg></button>
-    <div class="navDaftar" id="navDaftar" hidden role="menu" aria-label="Pilih pohon"></div>
-  </div>
   <div class="alatTaman" id="alatTaman">
     <button type="button" id="btnKebun" aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#h-tunas"/></svg><span id="kebunLbl">Kebun</span></button>
     <button type="button" id="btnAks"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="23" rx="14" ry="4.5" fill="#d9a441"/><path d="M7 22C7 11 11 7 16 7s9 4 9 15c-5 2.400-13 2.400-18 0Z" fill="#f2c14e"/><path d="M7 21.500c5 2.300 13 2.300 18 0l-.4-4c-5 2-12.200 2-17.200 0Z" fill="#d9542f"/></svg><span>Aksesori</span></button>
@@ -838,6 +833,12 @@ a.kecil{display:inline-grid;place-items:center;text-decoration:none;color:var(--
   <div class="lap" id="lap"><div class="balon" id="balon" hidden></div></div>
   <p class="gagal" id="gagal" hidden>Perangkat ini tidak bisa menampilkan taman tiga dimensi. Semua pesan tetap bisa dibaca di daftar di bawah, dan tombol Tulis pesan tetap berfungsi.</p>
 </div>
+  <div class="navPohon" id="navPohon" role="group" aria-label="Menyusuri pohon" hidden>
+    <button type="button" class="navPanah" id="navKiri" aria-label="Geser ke pohon di kiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11.500 6 5.500 12l6 6"/></svg></button>
+    <button type="button" id="navNama" aria-haspopup="true" aria-expanded="false"><span class="navBaris"><span id="navTeks">Pohon</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9.500l6 6 6-6"/></svg></span><span class="navJejak" aria-hidden="true"><i id="navTitik"></i></span></button>
+    <button type="button" class="navPanah" id="navKanan" aria-label="Geser ke pohon di kanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6l6 6-6 6"/></svg></button>
+    <div class="navDaftar" id="navDaftar" hidden role="menu" aria-label="Pilih pohon"></div>
+  </div>
 <div class="kendali" role="group" aria-label="Pengaturan taman" id="kendali">
   <div class="grup"><span id="lblTempo">Tempo</span>
     <div class="pilih" role="group" aria-labelledby="lblTempo">
@@ -3057,7 +3058,7 @@ function navSegar(){
   var kunci=r.i+"|"+r.dekat+"|"+a.map(function(p){return p.n}).join(",")+"|"+(cam.cx<a[0].x3-3.7);if(kunci===navKunci)return;navKunci=kunci;navKini=r.i;
   var t=$("navTeks"),p=a[r.i];t.textContent="";
   var dr=cam.cx<a[0].x3-3.7,jd=document.createElement("b"),s=document.createElement("small"),lb=100/(a.length+1);
-  jd.textContent=dr?"Rumah dan kebun":p.pendek;s.textContent=dr?a.length+" pohon di sebelah kanan":p.n+" pesan · pohon ke-"+(r.i+1)+" dari "+a.length;t.appendChild(jd);t.appendChild(s);
+  jd.textContent=dr?"Rumah dan kebun":p.pendek;s.textContent=dr?a.length+" pohon di sebelah kanan":p.n+" pesan · pohon "+(r.i+1)+" dari "+a.length;t.appendChild(jd);t.appendChild(s);
   $("navTitik").style.cssText="width:max("+lb+"%,10px);left:min("+(dr?0:(r.i+1)*lb)+"%,calc(100% - 10px))";
   $("navNama").setAttribute("aria-label",(cam.cx<a[0].x3-3.7?"Dekat rumah":"Pohon "+p.pendek+", "+p.n+" pesan")+". Buka daftar pohon");
 }
